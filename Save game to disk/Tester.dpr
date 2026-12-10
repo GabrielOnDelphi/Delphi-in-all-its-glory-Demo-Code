@@ -17,7 +17,6 @@ begin
   CONST AppName       = 'Save game to disk';
 
   AppData:= TAppData.Create(AppName, '', MultiThreaded);
-  Application.MainFormOnTaskbar:= TRUE;
   AppData.CreateMainForm(TfrmTester, frmTester, asPosOnly);
 
   {$IFDEF AUTOPILOT}StartBridge;{$ENDIF}

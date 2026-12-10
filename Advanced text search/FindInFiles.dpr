@@ -13,7 +13,6 @@ uses
 begin
   Application.Initialize;
   AppData:= TAppData.Create('MyCollApp');
-  Application.MainFormOnTaskbar := True;
   Application.CreateForm(TfrmMain, frmMain);
 
   { Optional: Via Autopilot, Claude can run/debug/test this program for you.

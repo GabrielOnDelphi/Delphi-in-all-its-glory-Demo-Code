@@ -21,7 +21,6 @@ begin
      AppName= 'Delphi Speed Test';           // Used as the name of the INI file (SaveForm/LoadForm)
 
   AppData:= TAppData.Create(AppName, '', MultiThreaded);
-  Application.MainFormOnTaskbar:= TRUE;
   AppData.CreateMainForm(TfrmTester, asFull);
 
   { Optional: Via Autopilot, Claude can run/debug/test this program for you.
