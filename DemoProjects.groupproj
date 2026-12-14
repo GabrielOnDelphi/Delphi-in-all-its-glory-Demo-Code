@@ -63,6 +63,12 @@
         <Projects Include="Properties - Address and FreeAndNil\Project_PropertyAddress.dproj">
             <Dependencies/>
         </Projects>
+        <Projects Include="Pointers - Store integers in pointers\Project_PointerTypecast.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="DataTypes - Extended size in records\Project_ExtendedInRecords.dproj">
+            <Dependencies/>
+        </Projects>
     </ItemGroup>
     <ProjectExtensions>
         <Borland.Personality>Default.Personality.12</Borland.Personality>
@@ -251,14 +257,32 @@
     <Target Name="FormCreationOrder_Vcl_Test:Make">
         <MSBuild Projects="Forms-Form construction order\VCL\FormCreationOrder_Vcl_Test.dproj" Targets="Make"/>
     </Target>
+    <Target Name="Project_PointerTypecast">
+        <MSBuild Projects="Pointers - Store integers in pointers\Project_PointerTypecast.dproj"/>
+    </Target>
+    <Target Name="Project_PointerTypecast:Clean">
+        <MSBuild Projects="Pointers - Store integers in pointers\Project_PointerTypecast.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="Project_PointerTypecast:Make">
+        <MSBuild Projects="Pointers - Store integers in pointers\Project_PointerTypecast.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Project_ExtendedInRecords">
+        <MSBuild Projects="DataTypes - Extended size in records\Project_ExtendedInRecords.dproj"/>
+    </Target>
+    <Target Name="Project_ExtendedInRecords:Clean">
+        <MSBuild Projects="DataTypes - Extended size in records\Project_ExtendedInRecords.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="Project_ExtendedInRecords:Make">
+        <MSBuild Projects="DataTypes - Extended size in records\Project_ExtendedInRecords.dproj" Targets="Make"/>
+    </Target>
     <Target Name="Build">
-        <CallTarget Targets="Project_HelloWorld;Project_FieldAlignment;Project_Arrays;Project_InheritanceTree;Project_FirstName;Project_FirstName2;Project_BothNames;Project_Rounding;Project_TwoForms;Project_ProperInitialization;Project_VirtualKeyb;Project_TryExcept;Project_DateTypeSize;Project_CopyRecords;Project_OutParameters;Project_Polymorphism;Project_Typecast;FormCreationOrder_FMXTest;FormCreationOrder_Vcl_Test;Project_PropertyAddress"/>
+        <CallTarget Targets="Project_HelloWorld;Project_FieldAlignment;Project_Arrays;Project_InheritanceTree;Project_FirstName;Project_FirstName2;Project_BothNames;Project_Rounding;Project_TwoForms;Project_ProperInitialization;Project_VirtualKeyb;Project_TryExcept;Project_DateTypeSize;Project_CopyRecords;Project_OutParameters;Project_Polymorphism;Project_Typecast;FormCreationOrder_FMXTest;FormCreationOrder_Vcl_Test;Project_PropertyAddress;Project_PointerTypecast;Project_ExtendedInRecords"/>
     </Target>
     <Target Name="Clean">
-        <CallTarget Targets="Project_HelloWorld:Clean;Project_FieldAlignment:Clean;Project_Arrays:Clean;Project_InheritanceTree:Clean;Project_FirstName:Clean;Project_FirstName2:Clean;Project_BothNames:Clean;Project_Rounding:Clean;Project_TwoForms:Clean;Project_ProperInitialization:Clean;Project_VirtualKeyb:Clean;Project_TryExcept:Clean;Project_DateTypeSize:Clean;Project_CopyRecords:Clean;Project_OutParameters:Clean;Project_Polymorphism:Clean;Project_Typecast:Clean;FormCreationOrder_FMXTest:Clean;FormCreationOrder_Vcl_Test:Clean;Project_PropertyAddress:Clean"/>
+        <CallTarget Targets="Project_HelloWorld:Clean;Project_FieldAlignment:Clean;Project_Arrays:Clean;Project_InheritanceTree:Clean;Project_FirstName:Clean;Project_FirstName2:Clean;Project_BothNames:Clean;Project_Rounding:Clean;Project_TwoForms:Clean;Project_ProperInitialization:Clean;Project_VirtualKeyb:Clean;Project_TryExcept:Clean;Project_DateTypeSize:Clean;Project_CopyRecords:Clean;Project_OutParameters:Clean;Project_Polymorphism:Clean;Project_Typecast:Clean;FormCreationOrder_FMXTest:Clean;FormCreationOrder_Vcl_Test:Clean;Project_PropertyAddress:Clean;Project_PointerTypecast:Clean;Project_ExtendedInRecords:Clean"/>
     </Target>
     <Target Name="Make">
-        <CallTarget Targets="Project_HelloWorld:Make;Project_FieldAlignment:Make;Project_Arrays:Make;Project_InheritanceTree:Make;Project_FirstName:Make;Project_FirstName2:Make;Project_BothNames:Make;Project_Rounding:Make;Project_TwoForms:Make;Project_ProperInitialization:Make;Project_VirtualKeyb:Make;Project_TryExcept:Make;Project_DateTypeSize:Make;Project_CopyRecords:Make;Project_OutParameters:Make;Project_Polymorphism:Make;Project_Typecast:Make;FormCreationOrder_FMXTest:Make;FormCreationOrder_Vcl_Test:Make;Project_PropertyAddress:Make"/>
+        <CallTarget Targets="Project_HelloWorld:Make;Project_FieldAlignment:Make;Project_Arrays:Make;Project_InheritanceTree:Make;Project_FirstName:Make;Project_FirstName2:Make;Project_BothNames:Make;Project_Rounding:Make;Project_TwoForms:Make;Project_ProperInitialization:Make;Project_VirtualKeyb:Make;Project_TryExcept:Make;Project_DateTypeSize:Make;Project_CopyRecords:Make;Project_OutParameters:Make;Project_Polymorphism:Make;Project_Typecast:Make;FormCreationOrder_FMXTest:Make;FormCreationOrder_Vcl_Test:Make;Project_PropertyAddress:Make;Project_PointerTypecast:Make;Project_ExtendedInRecords:Make"/>
     </Target>
     <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
 </Project>
