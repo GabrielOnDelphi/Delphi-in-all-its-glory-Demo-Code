@@ -34,6 +34,6 @@ requires
   Pkg1_R;
 
 contains
-  uTest2_R in 'uTest2_R.pas';
+  uTest2 in 'uTest2.pas';
 
 end.

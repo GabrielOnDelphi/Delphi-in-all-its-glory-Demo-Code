@@ -1,4 +1,4 @@
-﻿unit uTest2_R;
+﻿unit uTest2;
 
 interface
 
@@ -13,7 +13,7 @@ TYPE
     constructor Create(aOwner: TComponent); override;
   end;
 
-procedure PrintMsg_Pkg2R(const Msg: string);
+procedure PrintMsg_Pkg2;
 
 
 
@@ -41,27 +41,25 @@ begin
   + #10+ 'TSingleton : '
   + #10+ ' @TSingleton.Instance: '  + IntToHex(NativeInt(Pointer(TSingleton.Instance)), 8)
   + #10+ ' @Singleton.ClassVar : '  + IntToHex(IntPtr(@TSingleton.ClassVar), 8)
-  + #10+ ' Instance.GetInstanceVar : '    + IntToStr(TSingleton.Instance.GetInstanceVar)
+  + #10+ ' Instance.GetValue : '    + IntToStr(TSingleton.Instance.GetValue)
   + #10+ ' Global : '               + IntToStr(Global)
   );
 
-  PrintMsg_Pkg2R('PrintMsg_Pkg2R');
+  PrintMsg_Pkg2;
 end;
 
 
  
-procedure PrintMsg_Pkg2R(const Msg: string);
+procedure PrintMsg_Pkg2;
 begin
   ShowMessage(
-    #10+                     Msg
-  + #10
-  + #10+ 'PrintMsg_Pkg2R: '
+    #10+ 'PrintMsg_Pkg2: '
   + #10+ ' Module: '         + IntToHex(UIntPtr(HInstance), 8) // Retrieve the module handle and convert to hex
   + #10
   + #10+ 'TSingleton : '
   + #10+ ' @TSingleton.Instance: '  + IntToHex(NativeInt(Pointer(TSingleton.Instance)), 8)
   + #10+ ' @Singleton.ClassVar : '  + IntToHex(IntPtr(@TSingleton.ClassVar), 8)
-  + #10+ ' Instance.GetInstanceVar : '    + IntToHex(IntPtr(TSingleton.Instance.GetInstanceVar), 8)
+  + #10+ ' Instance.GetValue : '    + IntToHex(IntPtr(TSingleton.Instance.GetValue), 8)
   + #10+ ' Global : '               + IntToStr(Global)
   );
 end;
@@ -73,11 +71,14 @@ end;
 {-----------------------------------------------------------------------}
 initialization
 begin
-  //TSingleton.Instance.Print('uTest2_R.Initialization. '); // This should print 7, but it may create a new instance and print nothing (0)
+  var sModule := IntToHex(UIntPtr(HInstance), 8); // Retrieve the module handle and convert to hex
+  TSingleton.Instance.PrintModule('uTest2 Initialization from '+ sModule); // Prints 7: the singleton is the one that uTest1 created
 end;
 
 finalization
 begin
+  var sModule := IntToHex(UIntPtr(HInstance), 8); // Retrieve the module handle and convert to hex
+  ShowMessage('uTest2 is being released!'+ #13+ 'Module: ' + sModule);
 end;
 {-----------------------------------------------------------------------}
 

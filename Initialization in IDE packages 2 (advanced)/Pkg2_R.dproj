@@ -76,7 +76,7 @@
         <DCCReference Include="rtl.dcp"/>
         <DCCReference Include="vcl.dcp"/>
         <DCCReference Include="Pkg1_R.dcp"/>
-        <DCCReference Include="uTest2_R.pas"/>
+        <DCCReference Include="uTest2.pas"/>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>

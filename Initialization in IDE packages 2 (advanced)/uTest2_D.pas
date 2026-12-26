@@ -5,7 +5,7 @@ interface
 USES
    System.SysUtils, System.Classes,
    Vcl.Forms, vcl.Dialogs, Vcl.Controls, Vcl.ExtCtrls, Vcl.ComCtrls, Vcl.StdCtrls,
-   uTest1, uTest2_R;
+   uTest1, uTest2;
 
  
 procedure Register;
@@ -24,11 +24,14 @@ end;
 {-----------------------------------------------------------------------}
 initialization
 begin
-  //TSingleton.Instance.Print('uTest2_D.Initialization. '); // This should print 7, but it may create a new instance and print nothing (0)
+  var sModule := IntToHex(UIntPtr(HInstance), 8); // Retrieve the module handle and convert to hex
+  TSingleton.Instance.PrintModule('uTest2_D Initialization from '+ sModule); // Prints 7: the singleton is the one that uTest1 created
 end;
 
 finalization
 begin
+  var sModule := IntToHex(UIntPtr(HInstance), 8); // Retrieve the module handle and convert to hex
+  ShowMessage('uTest2_D is being released!'+ #13+ 'Module: ' + sModule);
 end;
 {-----------------------------------------------------------------------}
 

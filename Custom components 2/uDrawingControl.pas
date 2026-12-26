@@ -64,6 +64,7 @@ procedure TDrawingControl.MouseDown(Button: TMouseButton; Shift: TShiftState; X,
 begin
   inherited;
   FStartPoint := Point(X, Y);
+  FEndPoint   := FStartPoint;
   FMouseDown  := True;
 end;
 

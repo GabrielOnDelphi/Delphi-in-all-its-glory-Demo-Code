@@ -4,7 +4,7 @@ interface
 
 uses
   Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
-  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.StdCtrls, Vcl.ExtCtrls, uTest2_R;
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.StdCtrls, Vcl.ExtCtrls, uTest2;
 
 type
   TfrmMain = class(TForm)
@@ -23,9 +23,9 @@ uses uTest1;
 
 procedure TfrmMain.FormCreate(Sender: TObject);
 begin
-  //PrintMsg_Pkg2;
+  PrintMsg_Pkg2;
   mmo.Lines.Add('Global: '+ IntToStr(Global));
-  mmo.Lines.Add('Singleton: '+ IntToStr(TSingleton.Instance.GetInstanceVar));
+  mmo.Lines.Add('Singleton: '+ IntToStr(TSingleton.Instance.GetValue));
 end;
 
 end.
